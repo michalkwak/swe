@@ -1,3 +1,6 @@
+SCORE_NAMES = ["Love", "Fifteen", "Thirty", "Forty"]
+
+
 class TennisGame:
     def __init__(self, player1_name, player2_name):
         self.player1_name = player1_name
@@ -16,12 +19,8 @@ class TennisGame:
         temp_score = 0
 
         if self.player1_score == self.player2_score:
-            if self.player1_score == 0:
-                score = "Love-All"
-            elif self.player1_score == 1:
-                score = "Fifteen-All"
-            elif self.player1_score == 2:
-                score = "Thirty-All"
+            if self.player1_score < 3:
+                score = SCORE_NAMES[self.player1_score] + "-All"
             else:
                 score = "Deuce"
         elif self.player1_score >= 4 or self.player2_score >= 4:
@@ -43,13 +42,6 @@ class TennisGame:
                     score = score + "-"
                     temp_score = self.player2_score
 
-                if temp_score == 0:
-                    score = score + "Love"
-                elif temp_score == 1:
-                    score = score + "Fifteen"
-                elif temp_score == 2:
-                    score = score + "Thirty"
-                elif temp_score == 3:
-                    score = score + "Forty"
+                score = score + SCORE_NAMES[temp_score]
 
         return score
