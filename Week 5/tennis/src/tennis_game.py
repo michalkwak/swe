@@ -35,13 +35,6 @@ class TennisGame:
             else:
                 score = "Win for player2"
         else:
-            for i in range(1, 3):
-                if i == 1:
-                    temp_score = self.player1_score
-                else:
-                    score = score + "-"
-                    temp_score = self.player2_score
-
-                score = score + SCORE_NAMES[temp_score]
+            return f"{SCORE_NAMES[self.player1_score]}-{SCORE_NAMES[self.player2_score]}"
 
         return score
