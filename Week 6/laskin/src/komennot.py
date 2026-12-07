@@ -30,4 +30,4 @@ class Nollaus(Komento):
 
 class Kumoa(Komento):
     def suorita(self):
-        pass
+        self._sovelluslogiikka.kumoa()
