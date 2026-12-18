@@ -1,0 +1,16 @@
+{% extends "pohja.html" %}
+{% block sisalto %}
+<h2>Rock Paper Scissors</h2>
+<p class="vaimea">Choose your opponent</p>
+
+<div class="valinnat">
+  {% for tyyppi, muoto in pelimuodot.items() %}
+  <form method="post" action="{{ url_for('uusi_peli', tyyppi=tyyppi) }}">
+    <button class="muoto">
+      <strong>{{ muoto.nimi }}</strong>
+      <span class="vaimea">{{ muoto.kuvaus }}</span>
+    </button>
+  </form>
+  {% endfor %}
+</div>
+{% endblock %}

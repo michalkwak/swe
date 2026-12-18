@@ -1,0 +1,58 @@
+{% extends "pohja.html" %}
+{% block sisalto %}
+<p class="vaimea">{{ muoto.nimi }}</p>
+
+<div class="pisteet">
+  <div><span class="nimi">{{ muoto.pelaaja1 }}</span><span class="luku">{{ tuomari.ekan_pisteet }}</span></div>
+  <div><span class="nimi">Draws</span><span class="luku vaimea">{{ tuomari.tasapelit }}</span></div>
+  <div><span class="nimi">{{ muoto.pelaaja2 }}</span><span class="luku">{{ tuomari.tokan_pisteet }}</span></div>
+</div>
+
+{% if viimeisin and web_peli.odottava_siirto is none %}
+{% set eka, toka, tulos = viimeisin %}
+<div class="tulos tulos-{{ tulos }}">
+  <div class="kasi">{{ siirrot[eka].emoji }} <span class="vs">vs</span> {{ siirrot[toka].emoji }}</div>
+  <div>
+    {% if tulos == "tasapeli" %}Draw
+    {% elif tulos == "eka" %}{{ muoto.pelaaja1 }} {{ "win" if muoto.pelaaja1 == "You" else "wins" }}!
+    {% else %}{{ muoto.pelaaja2 }} wins!{% endif %}
+  </div>
+</div>
+{% endif %}
+
+<p class="vuoro">
+  {% if web_peli.kaksinpeli %}
+    {% if web_peli.odottava_siirto %}
+      {{ muoto.pelaaja1 }} has chosen 🔒 &mdash; <strong>{{ muoto.pelaaja2 }}</strong>, your move
+    {% else %}
+      <strong>{{ muoto.pelaaja1 }}</strong>, your move ({{ muoto.pelaaja2 }}, look away!)
+    {% endif %}
+  {% else %}
+    Make your move
+  {% endif %}
+</p>
+
+<form method="post" action="{{ url_for('siirto') }}" class="siirrot">
+  {% for avain, s in siirrot.items() %}
+  <button name="siirto" value="{{ avain }}" class="siirto">
+    <span class="emoji">{{ s.emoji }}</span>{{ s.nimi }}
+  </button>
+  {% endfor %}
+</form>
+
+{% if historia %}
+<h3>Recent rounds</h3>
+<ul class="historia">
+  {% for eka, toka, tulos in historia %}
+  <li class="tulos-{{ tulos }}">
+    {{ siirrot[eka].emoji }} vs {{ siirrot[toka].emoji }}
+    <span>{% if tulos == "tasapeli" %}Draw{% elif tulos == "eka" %}{{ muoto.pelaaja1 }}{% else %}{{ muoto.pelaaja2 }}{% endif %}</span>
+  </li>
+  {% endfor %}
+</ul>
+{% endif %}
+
+<form method="post" action="{{ url_for('lopeta') }}">
+  <button class="lopeta">End game</button>
+</form>
+{% endblock %}

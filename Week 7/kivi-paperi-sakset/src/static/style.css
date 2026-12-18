@@ -1,0 +1,125 @@
+:root {
+  --tausta: #f4f4f7;
+  --kortti: #ffffff;
+  --teksti: #1f2330;
+  --vaimea: #7a7f8e;
+  --reuna: #e3e4ea;
+  --korostus: #4f6bed;
+  --voitto: #2e9e5b;
+  --tappio: #d1495b;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: var(--tausta);
+  color: var(--teksti);
+}
+
+.kortti {
+  width: min(460px, 92vw);
+  margin: 2rem 0;
+  padding: 2rem;
+  background: var(--kortti);
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgb(0 0 0 / 0.06);
+  text-align: center;
+}
+
+h1 { margin: 0 0 1rem; font-size: 1.6rem; }
+h1 a { text-decoration: none; }
+h2 { margin: 0 0 0.25rem; }
+h3 { margin: 1.75rem 0 0.5rem; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--vaimea); }
+.vaimea { color: var(--vaimea); }
+
+button { font: inherit; cursor: pointer; }
+
+.valinnat { display: grid; gap: 0.75rem; margin-top: 1.5rem; }
+.muoto {
+  width: 100%;
+  display: grid;
+  gap: 0.2rem;
+  padding: 1rem;
+  border: 1px solid var(--reuna);
+  border-radius: 12px;
+  background: none;
+  color: inherit;
+  text-align: left;
+  transition: border-color 0.15s, transform 0.15s;
+}
+.muoto:hover { border-color: var(--korostus); transform: translateY(-1px); }
+.muoto span { font-size: 0.9rem; }
+
+.pisteet {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+.pisteet div { display: grid; }
+.nimi { font-size: 0.85rem; color: var(--vaimea); }
+.luku { font-size: 2.2rem; font-weight: 700; }
+
+.tulos {
+  padding: 0.75rem;
+  border-radius: 12px;
+  background: var(--tausta);
+  font-weight: 600;
+}
+.tulos .kasi { font-size: 2.2rem; }
+.tulos .vs { font-size: 0.9rem; color: var(--vaimea); margin: 0 0.4rem; }
+.tulos.tulos-eka { color: var(--voitto); }
+.tulos.tulos-toka { color: var(--tappio); }
+
+.vuoro { margin: 1.25rem 0 0.75rem; }
+
+.siirrot { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
+.siirto {
+  display: grid;
+  gap: 0.3rem;
+  padding: 1rem 0.5rem;
+  border: 1px solid var(--reuna);
+  border-radius: 12px;
+  background: none;
+  color: inherit;
+  transition: border-color 0.15s, transform 0.15s;
+}
+.siirto:hover { border-color: var(--korostus); transform: translateY(-2px); }
+.siirto .emoji { font-size: 2.4rem; }
+
+.historia { list-style: none; padding: 0; margin: 0; }
+.historia li {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.4rem 0.25rem;
+  border-bottom: 1px solid var(--reuna);
+}
+.historia li:last-child { border-bottom: none; }
+.historia span { font-size: 0.9rem; color: var(--vaimea); }
+.historia .tulos-eka span { color: var(--voitto); }
+.historia .tulos-toka span { color: var(--tappio); }
+
+.lopeta {
+  margin-top: 1.5rem;
+  border: none;
+  background: none;
+  color: var(--vaimea);
+  text-decoration: underline;
+}
+.lopeta:hover { color: var(--teksti); }
+
+.nappi {
+  display: inline-block;
+  margin-top: 0.5rem;
+  padding: 0.7rem 1.4rem;
+  border-radius: 10px;
+  background: var(--korostus);
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+}

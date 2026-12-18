@@ -1,28 +1,41 @@
 from tuomari import Tuomari
 
+SALLITUT_SIIRROT = ("k", "p", "s")
+
 
 class KiviPaperiSakset:
+    def __init__(self):
+        self.tuomari = Tuomari()
+        self.historia = []
+
     def pelaa(self):
         print(
             "Peli loppuu kun pelaaja antaa virheellisen siirron eli jonkun muun kuin k, p tai s"
         )
-        tuomari = Tuomari()
 
         while True:
             ekan_siirto = input("Ensimmäisen pelaajan siirto: ")
             tokan_siirto = self._toisen_siirto(ekan_siirto)
 
-            if not (self._onko_ok_siirto(ekan_siirto) and self._onko_ok_siirto(tokan_siirto)):
+            if not (self.onko_ok_siirto(ekan_siirto) and self.onko_ok_siirto(tokan_siirto)):
                 break
 
-            tuomari.kirjaa_siirto(ekan_siirto, tokan_siirto)
-            print(tuomari)
+            self.pelaa_kierros(ekan_siirto, tokan_siirto)
+            print(self.tuomari)
 
         print("Kiitos!")
-        print(tuomari)
+        print(self.tuomari)
+
+    def pelaa_kierros(self, ekan_siirto, tokan_siirto):
+        """Kirjaa yhden kierroksen ja palauttaa tuloksen: "tasapeli", "eka" tai "toka"."""
+        tulos = self.tuomari.kirjaa_siirto(ekan_siirto, tokan_siirto)
+        self.historia.append((ekan_siirto, tokan_siirto, tulos))
+
+        return tulos
 
     def _toisen_siirto(self, ensimmaisen_siirto):
         raise NotImplementedError
 
-    def _onko_ok_siirto(self, siirto):
-        return siirto in ("k", "p", "s")
+    @staticmethod
+    def onko_ok_siirto(siirto):
+        return siirto in SALLITUT_SIIRROT
