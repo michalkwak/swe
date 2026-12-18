@@ -1,3 +1,4 @@
+import os
 import secrets
 
 from flask import Flask, redirect, render_template, request, session, url_for
@@ -135,4 +136,5 @@ def _loppunakyma(web_peli):
 
 
 if __name__ == "__main__":
-    app.run(port=5001, debug=True)
+    # Debug mode exposes the Werkzeug debugger (remote code execution), so it is opt-in only.
+    app.run(port=5001, debug=os.environ.get("FLASK_DEBUG") == "1")

@@ -16,7 +16,7 @@ The existing code must be reused as much as possible, and the game logic must no
 
 ```sh
 uv run python src/index.py   # console game (interactive, reads stdin)
-uv run python src/app.py     # web UI at http://localhost:5001 (debug mode)
+uv run python src/app.py     # web UI at http://localhost:5001 (set FLASK_DEBUG=1 for debug mode)
 ```
 
 Modules import each other by bare name (`from tuomari import Tuomari`), so they must be run with `src/` on the path: run the scripts in `src/` directly, or run from inside `src/`. No linter is configured.

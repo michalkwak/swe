@@ -1,6 +1,6 @@
 {% extends "pohja.html" %}
 {% block sisalto %}
-<p class="vaimea">{{ muoto.nimi }} &middot; first to {{ tuomari.voittoraja }} wins</p>
+<p class="vaimea">{{ muoto.nimi }} &middot; win with {{ tuomari.voittoraja }}+ wins and a {{ tuomari.lead_points }}-win lead</p>
 
 {% macro edistys(id, pisteet) %}
 <span class="edistys" id="{{ id }}">{{ pisteet }}/{{ tuomari.voittoraja }}</span>

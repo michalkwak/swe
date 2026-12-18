@@ -11,7 +11,8 @@ class KiviPaperiSakset:
     def pelaa(self):
         print(
             "Peli loppuu kun pelaaja antaa virheellisen siirron eli jonkun muun kuin k, p tai s"
-            f" tai kun jompikumpi pelaaja saavuttaa {self.tuomari.voittoraja} voittoa"
+            f" tai kun jollakin pelaajalla on vähintään {self.tuomari.voittoraja} voittoa"
+            f" ja {self.tuomari.lead_points} voiton johto"
         )
 
         while True:
