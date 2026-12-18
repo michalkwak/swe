@@ -26,7 +26,10 @@ class Tuomari:
         return max(self.ekan_pisteet, self.tokan_pisteet) >= self.voittoraja
 
     def __str__(self):
-        return f"Pelitilanne: {self.ekan_pisteet} - {self.tokan_pisteet}\nTasapelit: {self.tasapelit}"
+        return (
+            f"Pelitilanne: {self.ekan_pisteet} - {self.tokan_pisteet}"
+            f" (voittoon tarvitaan {self.voittoraja})\nTasapelit: {self.tasapelit}"
+        )
 
     # sisäinen metodi, jolla tarkastetaan tuliko tasapeli
     def _tasapeli(self, eka, toka):

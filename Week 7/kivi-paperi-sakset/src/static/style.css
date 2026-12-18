@@ -64,6 +64,20 @@ button { font: inherit; cursor: pointer; }
 .pisteet div { display: grid; }
 .nimi { font-size: 0.85rem; color: var(--vaimea); }
 .luku { font-size: 2.2rem; font-weight: 700; }
+.edistys { font-size: 0.8rem; color: var(--vaimea); }
+.palkki {
+  height: 6px;
+  margin-top: 0.3rem;
+  border-radius: 3px;
+  background: var(--reuna);
+  overflow: hidden;
+}
+.palkki span {
+  display: block;
+  height: 100%;
+  background: var(--korostus);
+  transition: width 0.3s;
+}
 
 .tulos {
   padding: 0.75rem;

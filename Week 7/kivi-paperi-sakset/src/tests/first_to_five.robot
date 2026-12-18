@@ -13,6 +13,13 @@ Test Setup      Start Game  Player vs AI
 Win Limit Is Shown During The Game
     Get Text  body  *=  first to 5 wins
 
+Progress Toward Five Wins Is Shown For Both Sides
+    Get Text  id=edistys-1  ==  0/5
+    Get Text  id=edistys-2  ==  0/5
+    Play Moves  Scissors  Rock  Scissors
+    Get Text  id=edistys-1  ==  2/5
+    Get Text  id=edistys-2  ==  1/5
+
 Game Continues After Four Wins
     Play Moves  Scissors  Rock  Paper  Scissors
     Score Should Be  4  0  0
