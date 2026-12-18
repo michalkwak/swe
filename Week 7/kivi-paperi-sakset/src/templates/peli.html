@@ -1,6 +1,6 @@
 {% extends "pohja.html" %}
 {% block sisalto %}
-<p class="vaimea">{{ muoto.nimi }}</p>
+<p class="vaimea">{{ muoto.nimi }} &middot; first to {{ tuomari.voittoraja }} wins</p>
 
 <div class="pisteet">
   <div><span class="nimi">{{ muoto.pelaaja1 }}</span><span class="luku" id="pisteet-1">{{ tuomari.ekan_pisteet }}</span></div>

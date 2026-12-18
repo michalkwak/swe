@@ -11,6 +11,7 @@ class KiviPaperiSakset:
     def pelaa(self):
         print(
             "Peli loppuu kun pelaaja antaa virheellisen siirron eli jonkun muun kuin k, p tai s"
+            f" tai kun jompikumpi pelaaja saavuttaa {self.tuomari.voittoraja} voittoa"
         )
 
         while True:
@@ -23,11 +24,20 @@ class KiviPaperiSakset:
             self.pelaa_kierros(ekan_siirto, tokan_siirto)
             print(self.tuomari)
 
+            if self.paattynyt():
+                break
+
         print("Kiitos!")
         print(self.tuomari)
 
+    def paattynyt(self):
+        return self.tuomari.peli_paattynyt()
+
     def pelaa_kierros(self, ekan_siirto, tokan_siirto):
         """Kirjaa yhden kierroksen ja palauttaa tuloksen: "tasapeli", "eka" tai "toka"."""
+        if self.paattynyt():
+            raise RuntimeError("Peli on jo päättynyt")
+
         tulos = self.tuomari.kirjaa_siirto(ekan_siirto, tokan_siirto)
         self.historia.append((ekan_siirto, tokan_siirto, tulos))
 

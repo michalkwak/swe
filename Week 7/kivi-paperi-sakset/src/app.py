@@ -40,6 +40,9 @@ class WebPeli:
         return self.tyyppi == "a"
 
     def siirto(self, siirto):
+        if self.peli.paattynyt():
+            return
+
         if self.kaksinpeli and self.odottava_siirto is None:
             self.odottava_siirto = siirto
             return
@@ -82,6 +85,9 @@ def peli():
     if web_peli is None:
         return redirect(url_for("valikko"))
 
+    if web_peli.peli.paattynyt():
+        return _loppunakyma(web_peli)
+
     historia = web_peli.peli.historia
     return render_template(
         "peli.html",
@@ -113,11 +119,18 @@ def lopeta():
     if web_peli is None:
         return redirect(url_for("valikko"))
 
+    return _loppunakyma(web_peli)
+
+
+def _loppunakyma(web_peli):
+    historia = web_peli.peli.historia
     return render_template(
         "loppu.html",
         muoto=PELIMUODOT[web_peli.tyyppi],
+        siirrot=SIIRROT,
         tuomari=web_peli.peli.tuomari,
-        kierroksia=len(web_peli.peli.historia),
+        kierroksia=len(historia),
+        viimeisin=historia[-1] if historia and web_peli.peli.paattynyt() else None,
     )
 
 

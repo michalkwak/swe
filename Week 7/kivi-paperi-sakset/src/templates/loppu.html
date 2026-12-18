@@ -9,6 +9,13 @@
   <div><span class="nimi">{{ muoto.pelaaja2 }}</span><span class="luku" id="pisteet-2">{{ tuomari.tokan_pisteet }}</span></div>
 </div>
 
+{% if viimeisin %}
+{% set eka, toka, tulos = viimeisin %}
+<div class="tulos tulos-{{ tulos }}" id="tulos">
+  <div class="kasi">{{ siirrot[eka].emoji }} <span class="vs">vs</span> {{ siirrot[toka].emoji }}</div>
+</div>
+{% endif %}
+
 <p class="vuoro" id="vuoro">
   {% if tuomari.ekan_pisteet > tuomari.tokan_pisteet %}🏆 {{ muoto.pelaaja1 }} won!
   {% elif tuomari.tokan_pisteet > tuomari.ekan_pisteet %}🏆 {{ muoto.pelaaja2 }} won!
