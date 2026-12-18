@@ -10,16 +10,30 @@ The sibling directory `../kivi-paperi-sakset-original/` is the untouched startin
 
 ## Commands
 
-Managed with `uv`, Python >= 3.14. The only dependency is Flask, for the web UI.
+Managed with `uv`, Python >= 3.14. The runtime dependency is Flask, for the web UI; Robot Framework and its Browser library (Playwright) are dev dependencies for the tests.
 
 The existing code must be reused as much as possible, and the game logic must not be reimplemented.
 
 ```sh
 uv run python src/index.py   # console game (interactive, reads stdin)
-uv run python src/app.py     # web UI at http://127.0.0.1:5000 (debug mode)
+uv run python src/app.py     # web UI at http://localhost:5001 (debug mode)
 ```
 
-Modules import each other by bare name (`from tuomari import Tuomari`), so they must be run with `src/` on the path: run the scripts in `src/` directly, or run from inside `src/`. There are no tests or linter configured.
+Modules import each other by bare name (`from tuomari import Tuomari`), so they must be run with `src/` on the path: run the scripts in `src/` directly, or run from inside `src/`. No linter is configured.
+
+### Robot Framework tests
+
+End-to-end tests in `src/tests/` drive the web UI in a browser; the app must already be running on port 5001.
+
+```sh
+uv run rfbrowser install chromium                      # once per venv: download the browser
+uv run python src/app.py                               # in another terminal
+uv run robot src/tests                                 # visible browser, slowed down (500ms)
+uv run robot --variable HEADLESS:true src/tests        # headless, fast
+uv run robot --variable HEADLESS:true --test "Player Wins A Round" src/tests   # one test
+```
+
+Shared keywords and variables live in `src/tests/resource.robot`. The tests rely on the AIs being deterministic: the simple AI plays Paper, Scissors, Rock, ... and the smart AI opens with Rock twice. Tests find elements by the ids `pisteet-1`, `tasapelit`, `pisteet-2`, `tulos` and `vuoro` in the templates, and each test isolates itself by starting a new game from the menu (no reset endpoint needed).
 
 ## Architecture
 

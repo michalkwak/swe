@@ -4,12 +4,12 @@
 <p class="vaimea">{{ muoto.nimi }} &middot; {{ kierroksia }} round{{ "" if kierroksia == 1 else "s" }}</p>
 
 <div class="pisteet">
-  <div><span class="nimi">{{ muoto.pelaaja1 }}</span><span class="luku">{{ tuomari.ekan_pisteet }}</span></div>
-  <div><span class="nimi">Draws</span><span class="luku vaimea">{{ tuomari.tasapelit }}</span></div>
-  <div><span class="nimi">{{ muoto.pelaaja2 }}</span><span class="luku">{{ tuomari.tokan_pisteet }}</span></div>
+  <div><span class="nimi">{{ muoto.pelaaja1 }}</span><span class="luku" id="pisteet-1">{{ tuomari.ekan_pisteet }}</span></div>
+  <div><span class="nimi">Draws</span><span class="luku vaimea" id="tasapelit">{{ tuomari.tasapelit }}</span></div>
+  <div><span class="nimi">{{ muoto.pelaaja2 }}</span><span class="luku" id="pisteet-2">{{ tuomari.tokan_pisteet }}</span></div>
 </div>
 
-<p class="vuoro">
+<p class="vuoro" id="vuoro">
   {% if tuomari.ekan_pisteet > tuomari.tokan_pisteet %}🏆 {{ muoto.pelaaja1 }} won!
   {% elif tuomari.tokan_pisteet > tuomari.ekan_pisteet %}🏆 {{ muoto.pelaaja2 }} won!
   {% else %}It's a tie.{% endif %}

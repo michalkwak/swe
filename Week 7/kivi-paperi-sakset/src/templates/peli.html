@@ -3,14 +3,14 @@
 <p class="vaimea">{{ muoto.nimi }}</p>
 
 <div class="pisteet">
-  <div><span class="nimi">{{ muoto.pelaaja1 }}</span><span class="luku">{{ tuomari.ekan_pisteet }}</span></div>
-  <div><span class="nimi">Draws</span><span class="luku vaimea">{{ tuomari.tasapelit }}</span></div>
-  <div><span class="nimi">{{ muoto.pelaaja2 }}</span><span class="luku">{{ tuomari.tokan_pisteet }}</span></div>
+  <div><span class="nimi">{{ muoto.pelaaja1 }}</span><span class="luku" id="pisteet-1">{{ tuomari.ekan_pisteet }}</span></div>
+  <div><span class="nimi">Draws</span><span class="luku vaimea" id="tasapelit">{{ tuomari.tasapelit }}</span></div>
+  <div><span class="nimi">{{ muoto.pelaaja2 }}</span><span class="luku" id="pisteet-2">{{ tuomari.tokan_pisteet }}</span></div>
 </div>
 
 {% if viimeisin and web_peli.odottava_siirto is none %}
 {% set eka, toka, tulos = viimeisin %}
-<div class="tulos tulos-{{ tulos }}">
+<div class="tulos tulos-{{ tulos }}" id="tulos">
   <div class="kasi">{{ siirrot[eka].emoji }} <span class="vs">vs</span> {{ siirrot[toka].emoji }}</div>
   <div>
     {% if tulos == "tasapeli" %}Draw
@@ -20,7 +20,7 @@
 </div>
 {% endif %}
 
-<p class="vuoro">
+<p class="vuoro" id="vuoro">
   {% if web_peli.kaksinpeli %}
     {% if web_peli.odottava_siirto %}
       {{ muoto.pelaaja1 }} has chosen 🔒 &mdash; <strong>{{ muoto.pelaaja2 }}</strong>, your move
