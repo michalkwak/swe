@@ -1,0 +1,18 @@
+{
+	"mcpServers": {
+		"nhl": {
+			"type": "stdio",
+			"command": "uv",
+			"args": [
+				"run",
+				"--directory",
+				"C:\\Users\\kanci\\OneDrive\\Dokumenty\\GitHub\\swe\\Week 7\\query-language",
+				"python",
+				"src/mcp_server.py"
+			],
+			"tools": [
+				"*"
+			]
+		}
+	}
+}
